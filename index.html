@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Iriz ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(45deg, #ff4e91, #ff9a9e);
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+    color: white;
+}
+
+.container {
+    background: rgba(0,0,0,0.6);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.4);
+    animation: fadeIn 2s ease-in-out;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    background: #ff4e91;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff1e6a;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 18px;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+}
+
+.show {
+    opacity: 1 !important;
+}
+
+/* Floating hearts animation */
+.heart {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    transform: rotate(-45deg);
+    left: 50%;
+    animation: float 3s linear infinite;
+}
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    border-radius: 50%;
+}
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+.heart::after {
+    top: 0;
+    left: 10px;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.8);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+@keyframes float {
+    0% { transform: translateX(0) translateY(0) rotate(-45deg);}
+    100% { transform: translateX(calc(-50vw + 50%)) translateY(-100vh) rotate(-45deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔐 Only Iriz Can Unlock This</h1>
+    <p>Enter the secret code 💕</p>
+
+    <input type="password" id="code" placeholder="Enter password">
+    <br>
+    <button onclick="unlock()">Unlock My Heart</button>
+
+    <div id="message">
+        <h2>💖 My Love Letter 💖</h2>
+        <p>
+        Hi There my Cute Madam, i just wanna say that ur pretty enough for me. 🌟  
+        From the moment i first message u, i felt very nervous cuz i tot u gonna ignore my message,  
+        but thank you for that the moment u replied, our friendship story began and it will continue and grow. 😘  
+        <br><br>
+        You're very specially to meeeee…  
+        and i Cherish our late night talks moment i hope one day i'll meet you in personal, but for now we Center Jesus for our hearts and he will decide if we could meet or not. 🌎✨  
+        <br><br>
+        Take care always my Maldita ❤️
+        </p>
+    </div>
+</div>
+
+<script>
+// Password unlock
+function unlock() {
+    var password = document.getElementById("code").value;
+    if(password === "Iriz") {   // Your password
+        document.getElementById("message").classList.add("show");
+        createHearts();
+    } else {
+        alert("Wrong password 😜");
+    }
+}
+
+// Floating hearts
+function createHearts() {
+    for(let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        heart.style.animationDelay = (Math.random() * 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
